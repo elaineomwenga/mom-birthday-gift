@@ -33,7 +33,7 @@ const M=[
     busy=false}
     // Add the letter page photos (data URIs): background and the two frames
     const P={bg:'/images/moms-letter-background.jpeg',a:'/images/my-pretty-mom.jpeg',b:'/images/egan-and-i.jpeg'};
-    if(P.bg)$('pc').style.backgroundImage=`linear-gradient(#0008,#000c 45%,#000e),url(${P.bg})`;
+    if(P.bg)$('pc').style.backgroundImage=`linear-gradient(#0005,#0008 45%,#000a),url("${P.bg}")`;
     [['p1',P.a],['p2',P.b]].forEach(([id,u])=>{if(u){$(id).style.backgroundImage=`url(${u})`;$(id).textContent=''}});
     const hideFly=()=>$('fly').getAnimations().forEach(a=>a.cancel());
     async function finale(){busy=true;const W=Math.min(innerWidth,480),L=(innerWidth-W)/2,H=innerHeight,[x,y]=at;
@@ -47,7 +47,7 @@ const M=[
     $('cont').onclick=e=>{e.preventDefault();hideFly();show('more')};
     
     // Photo inside the heart (data URI)
-    const HEART='';
+    const HEART='/images/mamacita.jpeg';
     if(HEART){$('hp').style.backgroundImage=`url(${HEART})`;$('hp').textContent=''}
     const heart=$('heart');let timer=null,done=false;
     function hold(){if(done||timer)return;heart.classList.add('holding');timer=setTimeout(burst,1300)}
